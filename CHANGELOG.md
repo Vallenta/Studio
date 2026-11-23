@@ -2,14 +2,64 @@
 
 All notable changes to the **Vallenta Studio** extension will be documented in this file.
 
+## [1.2.17] 
+
+### Added
+- **Editor, executable line marks** - *Executable line marks* in the Editor card of the settings page marks each line holding code in the last Win32 or Win64 build of the active project, with a dot in the gutter or a tint behind the line number.
+
+## [1.2.16] 
+
+### Added
+- **Vallenta debugger (beta), remote debug symbols** - a Win32 or Win64 build for the Vallenta debugger creates now always *remote debug symbols*, and the debugger reads further declarations from the `.rsm` file, see the entries below.
+- **Debugging, Delphi 2007 to 10.4 programs** - the Variables view and Watch show the declarations read from the DCU files of the units, such as a `TDate` variable as a date.
+- **Debugging, Delphi 2007 main block and initialization sections** - breakpoints and stepping stop at the lines of a unit's initialization section and, with the Vallenta debugger (beta), at the lines of the program's main block, such as a line after the `begin` of the `.dpr`.
+- **Vallenta debugger (beta), program file** - the Variables view and Watch show the declarations of the program file, such as a `threadvar` declared in the `.dpr`.
+- **Vallenta debugger (beta), main block and initialization section** - the Variables view shows the inline variables of the main block and of a unit's initialization section, such as a `for var I` of the main block.
+- **Vallenta debugger (beta), resourcestrings** - a Resourcestrings scope in the Variables view lists the resourcestrings of the stopped routine's unit, and Watch evaluates a resourcestring by name, such as `SFileNotFound`.
+- **Vallenta debugger (beta) and Linux64, data breakpoints** - a data breakpoint, such as Break on Value Change on a row of the Watch view, stops the program at an access to its memory, marks the line of the access and states the old and new value in the Debug Console.
+- **Vallenta debugger (beta) and Linux64, conditions of data breakpoints** - a data breakpoint with a Delphi condition, such as `Count > 10`, stops the program only when the condition is true, and its hit count counts only the hits with a true condition.
+- **MCP server, data breakpoints in the Vallenta debugger (beta) and Linux64** - an agent sets a data breakpoint and, at each stop, reads the old and new value and the line of the access.
+- **Find All References, current unit** - the References view expands only the results in the unit where the search starts, and Expand current unit in its header turns this off.
+- **Find All References, referenced identifier** - the referenced identifier of each result line shows in bold, and Bold in the header of the References view turns this off.
+- **Matching keyword highlight, conditional directives** - with the cursor on a conditional directive, the directives of its block are framed, such as an `{$IFDEF}` and its `{$ENDIF}`.
+- **Settings page, matching keyword color** - Matching keyword color under Code highlighting sets the color of the frame around the matching keywords and directives at the cursor.
+- **Build, F2084 Internal Error** - a build stopped by the compiler with F2084 Internal Error runs once more as a full rebuild, and Retry on internal error in Build & Debug turns this on.
+- **Run and Debug, build before every start** - with Build before run in Build & Debug set to Always, Run and Debug build the project before each start.
+- **Projects view, Run and Debug** - Start Debugging and Run Without Debugging in the context menu of a project row start that project with its own configuration and platform, and the active project remains active.
+- **Hover and code completion, references in documentation comments** - a reference such as `<see cref="MyUnit|MyFunction">` shows as a link to the referenced declaration.
+
+### Changed
+- **Debugger engine, default** - the Vallenta debugger (beta) is the default engine for Win32 and Win64 programs, and an installation updated from 1.2.15 keeps its engine.
+- **Microsoft C++ debugger, C/C++ extension** - Vallenta Studio installs without the C/C++ extension, and a message offers its install when the Microsoft C++ debugger is selected or started without it.
+- **Microsoft C++ debugger, editors other than Visual Studio Code** - a message states that the Microsoft C++ debugger runs only in Visual Studio Code when it is selected or started without the C/C++ extension.
+- **Vallenta debugger (beta), records** - the Variables view lists the fields of a record without properties directly below the record, such as the `X` and `Y` of a point.
+
+### Fixed
+- **Vallenta debugger (beta), pausing a thread** - the Pause button of a thread in the Call Stack view stops the program on that thread, and the main thread is listed first.
+- **Vallenta debugger (beta), console programs** - a launched console program runs in an integrated terminal, where `Readln` reads the line typed into it.
+- **Hover and inlay hints, for loop variables** - a `for var` variable is shown with the common type of its start and end values, such as `NativeInt` for `I` in `for var I := 0 to List.Count - 1`.
+- **Hover and code completion, LongInt and LongWord** - on a 64-bit target other than Windows, such as Linux64, `LongInt` and `LongWord` show as 64-bit integers.
+- **Hover and inlay hints, targets other than Windows** - an inline variable is shown with the type inferred by the compiler for the project's target platform, such as `Currency` for `var MyPrice := 1.5` on Android64, and the hover on `Extended` states its size on that platform.
+- **Build Output, compiler messages** - every line of the build output shows as written by the compiler, and each compiler message is listed in the Errors, Warnings or Hints tab.
+- **Run and Debug, edited sources** - Run and Debug build the project first when a file read by the compiler changed since the last build, such as a unit found through the Delphi library path.
+- **Run and Debug, shared output folder** - Run and Debug build the selected configuration first when another configuration, such as Release, wrote the program to the same output folder last.
+
 ## [1.2.15] 
 
 ### Added
 - **Experimental debugger** - Debugger engine in Build & Debug selects the Vallenta debugger, which debugs Win32 and Win64 programs without cppvsdbg, also across runtime packages and DLLs built with debug information.
 - **Experimental debugger, Variables view, Watch and call stack** - values show in Delphi form, such as an object with its fields grouped by declaring class, and Object summary and Call stack parameters in Build & Debug select what is shown.
 - **Watch, members of TObject** - `ClassName`, `ClassType`, `ClassParent` and `InstanceSize` evaluate on any object without running code, such as `E.ClassName` in an exception handler.
+- **Debugging, trace output** - the setting `vallenta.studio.debug.trace` writes the protocol traffic and the internal steps of the Vallenta debugger and of the Linux debugger to the *Vallenta Debug* output channel.
+- **Settings page, code completion** - the Code Completion group of the settings page holds the settings of the completion list, such as the position of the keywords.
+- **Code completion, captions** - the type of the expression and the headers naming the declaring types appear in a member list only before a member name is typed, and Captions in the Code Completion group of the settings page turns them off.
+- **Watch, constants** - a constant declared with `const X = ...` evaluates, such as `MaxItems + 1`.
+- **Watch, unit-qualified names** - a variable, constant or routine named with its unit evaluates, such as `MyUnit.Counter` or `MyUnit.Add(1, 2)`.
+- **Watch, functions without parentheses** - a function of a unit that takes no arguments evaluates when named without parentheses, such as `CurrentUser`.
 
 ### Fixed
+- **Watch, names declared in several units** - a global variable or routine declared in several units evaluates to the declaration of the unit of the stopped routine, such as a `Count` declared in the program file and in a used unit.
+- **Experimental debugger, Disconnect** - Disconnect detaches from a launched GUI program, which keeps running.
 - **Projects, remembered breakpoints on a switch** - a breakpoint set while the tabs of the new project are opening belongs to the new project, such as one set by an AI agent right after `set_active_project`.
 - **Projects, remembered breakpoints after a reload** - after a reload or restart of VS Code, the active project has the breakpoints it had when the window closed.
 - **Watch, large dynamic arrays** - `Length`, `High` and indexing work on dynamic arrays of any size, such as a `TBytes` of several megabytes.
@@ -23,6 +73,16 @@ All notable changes to the **Vallenta Studio** extension will be documented in t
 - **Variables view, value parameters on Win64** - a record passed by value shows its fields, and every other local of the routine shows its value.
 - **Variables view, interfaces** - an interface value names the class of the object implementing it, such as `IInterface($...) as TComponent`.
 - **Syntax errors, full-width space** - a full-width space (U+3000) between two tokens counts as white space, such as one indenting a `begin` in a `case` branch.
+- **Build output, missing source warning** - the warning after symbol conversion names no source of an object file linked by a Delphi unit, such as `deflate.c` of `System.ZLib`.
+- **Class and record helpers** - the helper nearest in scope applies to a type, together with the nearest helper of each of its ancestors, such as the last of two helpers declared for one class.
+- **Code completion in nested routines** - the parameters and the visible locals of the routines around a nested routine are offered, such as a parameter of the outer procedure.
+- **Deployment Options, Linux targets** - the target list of an open Deployment Options panel shows a target added in Linux Targets while the panel is open, such as one added through Manage Targets….
+- **Linux Distributions, import from a target** - an open Linux Distributions panel offers a target added in Linux Targets for an import.
+- **Hover, inline variables from NativeInt arithmetic** - an inline variable initialized from a NativeInt combined with another NativeInt or a constant shows NativeInt, such as `I` in `for var I := List.Count - 1 downto 0`.
+- **Project Options, Search Paths dialog** - a path with `$(NAME)` macros, such as `$(BDS)\source\fmx`, is marked missing only when its expanded folder does not exist.
+
+### Changed
+- **Code completion, helper members** - the members of a helper are listed directly above the members of the type it extends, such as a helper for `TWinControl` above the members of `TWinControl`.
 
 ## [1.2.14] 
 
