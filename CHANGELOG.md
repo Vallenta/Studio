@@ -2,10 +2,40 @@
 
 All notable changes to the **Vallenta Studio** extension will be documented in this file.
 
+## [1.2.18] 
+
+### Added
+- **Vallenta debugger (beta), debug trace** - the trace of the Vallenta debugger states each thread of the program at a resume and during a stop held for five seconds, such as the routine a thread stands in.
+
+### Fixed
+- **Vallenta debugger (beta), locals and properties in the Variables view** - *Evaluate local variables* in the Delphi Debug view and the setting *Show Properties In Tree* apply to the Vallenta debugger, such as a Variables view that stays empty at a stop while local variables are not evaluated.
+
 ## [1.2.17] 
 
 ### Added
-- **Editor, executable line marks** - *Executable line marks* in the Editor card of the settings page marks each line holding code in the last Win32 or Win64 build of the active project, with a dot in the gutter or a tint behind the line number.
+- **Editor, executable line marks** - *Executable line marks* in the Editor card of the settings page marks each line holding code in the last Win32, Win64 or Linux64 build of the active project, with a dot in the gutter or a tint behind the line number.
+- **Apply Signature at Cursor, result at the caret** - the result of the command shows for a few seconds after the end of the caret's line, such as Signature applied to the declaration.
+- **Debugging, project of the selected debug session** - *Activate project of the selected debug session* in the Build & Debug card of the settings page makes the project of the selected debug session the active project.
+- **Projects view, context menus** - the context menu of a row shows an icon per entry and the entry's keyboard shortcut from the keymap, such as `Ctrl+F9` beside Build on the active project.
+- **Editor, color schemes** - *Color scheme* in the Code highlighting tile of the settings page colors Pascal source as the Delphi IDE does, such as with the editor colors of the installed Delphi version.
+
+### Changed
+- **Projects view, Find File, Text or Project** - the panel opens in place of the project tree, with a button per scope below the search field and the text matches grouped by file.
+- **Projects view, project rows** - a project row shows its type and its platforms as labels at the end of the row, such as `Console`, `Win32` and `Win64`.
+- **Sidebar, colors** - the sidebar draws its icons and the build status line in the colors of the theme, such as a green dot on the icon of the active project and a red Cancel button while a build runs.
+- **Build section** - the section takes the height of its buttons and status line, and Configuration Settings opens from the section header.
+- **Source Files** - the files of the project folder are listed directly below their section, and the section header has buttons that expand and collapse all folders.
+
+### Fixed
+- **Vallenta debugger (beta), breakpoint instructions** - a breakpoint instruction of the program, such as `int 3` in an `asm` block or a call of `DebugBreak`, stops the program, and Continue resumes it behind the instruction.
+- **Vallenta debugger (beta), several debug sessions** - selecting a session that stopped while another session had the focus shows the thread of its stop, such as a worker thread at its breakpoint.
+- **Vallenta debugger (beta), calls on a worker thread** - a function or property getter evaluated at a stop on a worker thread returns when it waits for the main thread, such as through `TThread.Synchronize`, and a step over from the stop ends at the next line.
+- **Vallenta debugger (beta), exceptions handled inside a called routine** - a step over or step out runs through a called routine that raises and handles an exception itself, such as a routine of `System.Classes` built with debug DCUs.
+- **Vallenta debugger (beta), units of the same name in several folders** - a breakpoint in a unit stops the program only when the program was built from that unit, such as when two projects of the workspace each hold a `Unit1.pas`.
+- **Unused unit detection, nested inline routines** - a unit needed by an `inline` routine called from another `inline` routine of the same unit is not reported as unused, such as a routine declared only in the implementation section.
+- **Project switch, terminals in the editor area** - a terminal or webview tab in the editor area stays open when the active project changes.
+- **Code completion, dereferenced pointers** - a dot after a dereferenced pointer lists the members of the referenced record when the pointer type is declared in the implementation section of the unit, such as `LPtr^.`.
+- **Sidebar, section sizes** - the Build and Source Files sections stay visible when the Projects section is resized or the window is made smaller.
 
 ## [1.2.16] 
 
