@@ -6,9 +6,22 @@ All notable changes to the **Vallenta Studio** extension will be documented in t
 
 ### Added
 - **Vallenta debugger (beta), debug trace** - the trace of the Vallenta debugger states each thread of the program at a resume and during a stop held for five seconds, such as the routine a thread stands in.
+- **Build, messages in the Problems view** - the messages of the last build are listed in the Problems view and marked in the editor, as selected by *Build messages in Problems* in the Build & Debug card of the settings page.
+- **Settings page, compiler test** - the Delphi installation step compiles an empty unit with the Win32 command-line compiler of the selected installation and states a failed test build, such as with the Starter or Community edition.
+- **Linux Targets, Find Agents** - *Find Agents* in the form of a new target lists the VallentaAgents from version 0.2.5 in the local network, and each VallentaAgent on the same machine with a control port from 64000 to 64999, such as one in a Docker container.
 
 ### Fixed
+- **Vallenta debugger (beta), steps with an input method active** - VS Code and Windows Explorer respond at a stop reached by a step, such as with Sogou Pinyin active in the debugged program.
 - **Vallenta debugger (beta), locals and properties in the Variables view** - *Evaluate local variables* in the Delphi Debug view and the setting *Show Properties In Tree* apply to the Vallenta debugger, such as a Variables view that stays empty at a stop while local variables are not evaluated.
+- **Vallenta debugger (beta), breakpoint filter All Exceptions** - the program does not stop at a status code raised and handled inside the RPC runtime of Windows, such as exception 0x0000071A when a VCL program is closed.
+- **Vallenta debugger (beta), breakpoints in inlined generic routines** - a breakpoint on a line of an inlined generic routine is set only at the code of that line, and the program behaves as it does without the breakpoint, such as on a line of `System.Generics.Defaults` in a library built with runtime packages and the debug DCUs.
+- **Debugging, inline variables of nested routines** - the Variables view lists the inline variables of a nested procedure or function with their values, in a program built with Delphi 13.
+- **Rename Symbol and Find All References, nested types** - a type declared inside a class or record is renamed in all its uses and Find All References lists them, such as the type of a field of the same class.
+- **Linux Targets, Test Connection** - the test of an address answered by a program other than VallentaAgent states that another program is listening on the port, such as the port of a web server.
+- **Debugging Linux, debug engine update** - *Update to* in the Linux platform tile of the settings page downloads the newer debug engine and replaces the installed one.
+- **Apply Signature at Cursor, generic parameter types** - the command updates the counterpart of a routine whose parameter types differ only in a type argument, such as `TProc<Double>` in the declaration and `TProc<Integer>` in the implementation.
+- **Builds with a long output** - a build with a long output, such as a group build of many projects, takes the time of its MSBuild runs.
+- **Build, errors at the end of the output** - the result of a build counts the errors in the last lines of the MSBuild output, and the summary of a group build follows the output of its last project.
 
 ## [1.2.17] 
 
