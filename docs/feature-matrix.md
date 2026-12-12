@@ -124,7 +124,7 @@ Overview of features available at each subscription tier.
 | Feature | Not Registered | Free | Pro |
 |---------|:--------------:|:----:|:---:|
 | Debug launch with the Microsoft C++ debugger (cppvsdbg) | - | - | yes |
-| Vallenta debugger, experimental (no PDB; breakpoints and locals in runtime packages and DLLs) | - | - | yes |
+| Vallenta debugger (no PDB; breakpoints and locals in runtime packages and DLLs) | - | - | yes |
 | Attach to a running process | - | - | yes |
 | Symbol conversion (TDS to PDB), on demand or after every build | - | - | yes |
 | Natvis type visualizers | - | - | yes |
@@ -203,4 +203,4 @@ Debugging of Win32 and Win64 programs with the Microsoft C++ debugger requires V
 
 - **Not Registered** - Syntax and structural highlighting, project management, project search, and full build support. Sufficient to evaluate the extension on real projects.
 - **Free** - A free account adds the language server: code completion with parameter hints and `///` documentation, hover, Outline, semantic highlighting, code folding, inactive region visualization, Find Symbol, Find All References and Find All Implementations, class completion, Apply Signature and the declare refactorings, Rename Unit, semantic validation with unused-variable and signature-mismatch hints, file creation, encoding conversion, and session persistence.
-- **Pro** - A subscription adds debugging on Windows and Linux64 with Delphi-syntax expressions and the memory view, the experimental Vallenta debugger, attach to a running process, project-wide symbol rename, unused-unit detection and quick fixes, Go to Declaration and Go to Implementation, inlay hints for parameter names and inferred types, the highlight color editor, the project options and option-set editors, custom Delphi settings, EurekaLog post-processing, group builds, and the MCP server for AI agents.
+- **Pro** - A subscription adds debugging on Windows and Linux64 with Delphi-syntax expressions and the memory view, the Vallenta debugger, attach to a running process, project-wide symbol rename, unused-unit detection and quick fixes, Go to Declaration and Go to Implementation, inlay hints for parameter names and inferred types, the highlight color editor, the project options and option-set editors, custom Delphi settings, EurekaLog post-processing, group builds, and the MCP server for AI agents.
