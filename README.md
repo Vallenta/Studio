@@ -44,6 +44,7 @@ All Free features, plus:
 - **Copy Variable as Tree** - Right-click in the debugger **Variables** or **Watch** view to copy the expanded variable hierarchy to the clipboard (up to 2 levels deep, 2000 nodes)
 - **Group Builds** - Build all projects in a project group at once
 - **Linux Remote Debugging** - Build `Linux64` on Windows, deploy to a Linux machine and debug it there with breakpoints, stepping and watch evaluation. Machines are paired once and referenced by name; per build configuration you choose the target, the working directory and the files deployed alongside the program
+- **Android Development** - Build `Android64` on Windows with build tools downloaded by Vallenta Studio, without Android Studio, install and run the app on a phone or a virtual device, and debug it on a device with an ARM64 processor. App bundles for Google Play are built, signed with the upload key and checked against the requirements of Google Play
 
 ## Requirements
 
@@ -211,6 +212,90 @@ from standard input can be driven from it.
 Source files stay on Windows — nothing but the program and the files you list is copied to the
 target.
 
+### Android Development (Pro)
+
+A project with the `Android64` platform is compiled on Windows by Delphi's Android compiler,
+packaged as an APK, and installed, run and debugged on an Android device. Android64 projects are
+supported with Delphi 13. Neither Android Studio nor an Android SDK registered in the Delphi IDE
+is needed.
+
+**1. Download the build tools.** The **Android platform** tile of the settings page lists the tools
+of an Android64 build: the JDK, `adb`, the Android platform, the NDK and the debug server.
+*Download selected* downloads the checked tools to `%LOCALAPPDATA%\Vallenta\android`. The licence
+agreement of the tools distributed by Google opens in the editor first, and *Accept and Download*
+starts the download. *Check for Updates* offers newer versions, and *Use my own…* selects the folder
+of a tool installed on the PC in place of the download.
+
+**2. Add the platform.** *Add Platform* in the context menu of a project in the Projects view adds
+`Android64` with the project settings of a new Android64 project of Delphi 13.
+
+**3. Select a device.** The device line of the build panel names the device of the project, and its
+menu lists the connected devices and the virtual devices. A phone or tablet is connected by USB,
+with USB debugging turned on in its developer options. The **Android Devices** panel creates virtual
+devices with an emulator and a system image downloaded by Vallenta Studio, starts and stops them, and
+also starts the virtual devices of an installed Android Studio. A run starts a stopped virtual
+device.
+
+**Run** in the build panel (`Ctrl+F5`) builds the project, packages the APK, installs it on the
+selected device and starts the app. The log of the app appears in the **Vallenta Studio Android**
+output channel; *Vallenta Studio: Stop Android Log* stops it. When the app on the device is signed
+with another key, a dialog offers *Uninstall and Install*, which removes the app with its data from
+the device and installs the new one. *Build APK* in the menu of the **Debug** button builds the APK
+without installing it.
+
+#### Deployment Options on Android64
+
+*Deployment Options* in the context menu of a project shows a form of its own for `Android64`, per
+build configuration as for `Linux64`:
+
+- **Files added to the package** - files packaged into the app in addition to the files derived from
+  the project options, each with its folder in the package, such as a database in the assets folder.
+  The derived files, such as the library of the app and its icons, are listed read-only below.
+- **Java libraries** - the Java libraries of the Delphi installation, each enabled or disabled for the
+  project, and the `.jar` and `.aar` files added with *Add Library…*. The lists apply to all
+  configurations.
+- **Google Play** - the build type of each configuration, the upload key and the store readiness, see
+  [App Bundles for Google Play](#app-bundles-for-google-play).
+
+When a project becomes the active project, its `Android64` entries of the Delphi Deployment Manager
+are imported into this form, and a notification offers *Open Deployment Options*.
+
+#### Debugging on Android
+
+`F5` builds the project, installs the app on the selected device, starts it and attaches the
+debugger. Breakpoints, stepping, the call stack, the Variables and Watch views and the hover work as
+on `Linux64`, with Delphi expressions. Debugging needs a device with an ARM64 processor, such as a
+phone connected by USB: an emulator on a Windows PC runs the ARM64 code of the app through a
+translation, which the debugger cannot read.
+
+*Attach to Process* in the menu of the **Debug** button attaches the debugger to the app of the
+project while it runs on the selected device, such as an app started with **Run**.
+
+The system libraries read from a device during a debug session are stored in the device symbol
+cache, shown on the **Android platform** tile; *Clear* there empties it.
+
+#### App Bundles for Google Play
+
+Google Play accepts an app as an Android App Bundle (`.aab`). The **Google Play** card of the
+Android64 deployment options sets the build type of each configuration: *Development* builds an
+APK, *Application Store* an app bundle. For a configuration with the build type *Application Store*:
+
+- *Build App Bundle* in the menu of the **Debug** button builds the `.aab` file and signs it with the
+  upload key of the project. The bundle is uploaded by hand in the Google Play Console.
+- The **Google Play** card selects or creates the upload keystore and shows its certificate with the
+  SHA-256 and SHA-1 fingerprints. The keystore passwords are asked for once and stored in the secret
+  storage of VS Code on this PC, never in the project.
+- The *Store readiness* rows of the card show the result of each requirement of Google Play for the
+  configuration, such as the target API level and a version code higher than that of the bundles
+  built on this PC. *Set API Level* and *Set Version Code* write the value accepted by Google Play,
+  and *Increase the version code after each app bundle* raises the version code by 1 after each
+  bundle.
+- **Run** builds the bundle and installs the app from it on the selected device, signed with the
+  debug key, then starts the app. *Install on Device* in the message of *Build App Bundle*, or
+  *Vallenta Studio: Install Android App Bundle on Device*, installs the last bundle without a build.
+- Start Debugging and *Attach to Process* are refused, and the message offers the configurations with
+  the build type *Development*.
+
 ### Code Intelligence
 
 The built-in LSP server starts automatically when a project is activated and provides:
@@ -256,6 +341,19 @@ Targets and distributions are managed by their panels rather than edited by hand
 | `vallenta.studio.linux.distros` | array | machine | Sysroots a `Linux64` build can link against |
 | `vallenta.studio.linux.lldbDapPath` | string | — | Use a specific `lldb-dap` instead of the one matched to the target |
 | `vallenta.studio.linux.trace` | boolean | — | Log the Linux debug adapter's traffic to the *Vallenta Linux Debug* output channel |
+
+### Android (Pro)
+
+The build tools are downloaded on the **Android platform** tile of the settings page. *Use my own…*
+on that tile writes these settings.
+
+| Setting | Type | Scope | Description |
+|---------|------|-------|-------------|
+| `vallenta.studio.android.jdkPath` | string | machine | Folder of a JDK used for Android packaging in place of the downloaded JDK |
+| `vallenta.studio.android.adbPath` | string | machine | Folder containing `adb.exe`, used in place of the downloaded `adb` |
+| `vallenta.studio.android.platformPath` | string | machine | Folder of an Android platform containing `android.jar`, used in place of the downloaded platform |
+| `vallenta.studio.android.ndkPath` | string | machine | Folder of an Android NDK used in place of the downloaded NDK files |
+| `vallenta.studio.android.debugServerPath` | string | machine | Folder containing `lldb-server` for AArch64, used in place of the downloaded debug server |
 
 ### Editor
 
@@ -341,12 +439,18 @@ configuration, outside your repository. **MCP: Show Server Status** shows the cu
 | `Vallenta Studio: Open Recent Project...` | Open a recently used project |
 | `Vallenta Studio: New Delphi-File...` | Create a new Pascal unit file |
 | `Vallenta Studio: Project Options...` | Open project configuration (Pro) |
-| `Vallenta Studio: Deployment Options` | Open the Linux deployment editor for the active project (Pro) |
+| `Vallenta Studio: Deployment Options` | Open the `Linux64` or `Android64` deployment editor for the active project (Pro) |
 | `Vallenta Studio: Add Linux Target` | Pair a Linux machine running VallentaAgent (Pro) |
 | `Vallenta Studio: Linux Targets` | Manage the paired Linux machines (Pro) |
 | `Vallenta Studio: Linux Distributions` | Manage the sysroots a `Linux64` build links against (Pro) |
 | `Vallenta Studio: Copy Linux Agent Install Command` | Copy the agent install command to the clipboard (Pro) |
 | `Vallenta Studio: Download Linux Debug Engine` | Fetch the `lldb-dap` matching a target's `lldb-server` (Pro) |
+| `Vallenta Studio: Android Devices` | Open the panel of the connected and virtual Android devices (Pro) |
+| `Vallenta Studio: Select Android Device` | Select the device of the active `Android64` project (Pro) |
+| `Vallenta Studio: Run on Android Device` | Build the active `Android64` project, install the app on the selected device and start it (Pro) |
+| `Vallenta Studio: Build Android Package` | Build the APK or the app bundle of the active configuration without installing it (Pro) |
+| `Vallenta Studio: Install Android App Bundle on Device` | Install the last app bundle on the selected device without a build (Pro) |
+| `Vallenta Studio: Stop Android Log` | Stop the log of the app in the *Vallenta Studio Android* output channel (Pro) |
 | `Vallenta Studio: Build` | Build the active project |
 | `Vallenta Studio: Clean` | Clean the active project |
 | `Vallenta Studio: Rebuild` | Rebuild the active project |
@@ -398,7 +502,8 @@ configuration, outside your repository. **MCP: Show Server Status** shows the cu
 ## Known Limitations
 
 - Form Designer: VCL `.dfm` forms open visually in the external designer (Pro plan; *Open in Form Designer* on a `.dfm`/`.pas`, with event/field/rename coupling into the unit) — `.fmx` files still open as text; the FMX host is a later phase
-- Windows only — the extension requires a local Delphi installation on Windows. `Linux64` projects are deployed to and debugged on a Linux machine running VallentaAgent; other target platforms can be cross-compiled, but deployment to them is not handled by the extension
+- Windows only - the extension requires a local Delphi installation on Windows. `Linux64` projects are deployed to and debugged on a Linux machine running VallentaAgent, and `Android64` projects on an Android device; other target platforms can be cross-compiled, but deployment to them is not handled by the extension
+- `Android64` projects are supported with Delphi 13. An emulator runs the app, and debugging needs a device with an ARM64 processor (see [Debugging on Android](#debugging-on-android))
 - LSP does not yet support: Code Actions, Code Formatting
 
 ## Feedback and Issues
