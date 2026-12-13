@@ -8,7 +8,7 @@ Overview of features available at each subscription tier.
 |------|-----|-------------|
 | **Not Registered** | Extension installed, no account | Project management, full build support, syntax and structural highlighting, project search |
 | **Free** | Registered account, no active subscription | Adds the language server: code completion, hover, navigation, Find All References, code generation and diagnostics |
-| **Pro** | Active subscription (Trial, Pro, or Beta) | Adds debugging, symbol rename, unused-unit detection and quick fixes, the Linux platform and the MCP server |
+| **Pro** | Active subscription (Trial, Pro, or Beta) | Adds debugging, symbol rename, unused-unit detection and quick fixes, the Linux and Android platforms and the MCP server |
 
 ## Feature Comparison
 
@@ -47,6 +47,7 @@ Overview of features available at each subscription tier.
 | Group builds (build, rebuild and clean all projects of a group) | - | - | yes |
 | EurekaLog post-processing | - | - | yes |
 | Linux64 build (links against a distribution sysroot) | - | - | yes |
+| Android64 build and APK (build tools downloaded by Vallenta Studio) | - | - | yes |
 
 ### Editor & Highlighting
 
@@ -152,6 +153,18 @@ Debugging of Win32 and Win64 programs with the Microsoft C++ debugger requires V
 | Debug engine download | - | - | yes |
 | Per-configuration deployment settings, and deploying files without starting the program | - | - | yes |
 
+### Android Platform
+
+| Feature | Not Registered | Free | Pro |
+|---------|:--------------:|:----:|:---:|
+| Build tools download (JDK, adb, Android platform, NDK, debug server) with update check, without Android Studio | - | - | yes |
+| Android Devices panel (virtual devices with a downloaded emulator, connected devices) | - | - | yes |
+| Run on a phone or a virtual device, with the log of the app | - | - | yes |
+| Android64 debugging on a device with an ARM64 processor (breakpoints, stepping, call stack, locals, Watch, attach to a running app) | - | - | yes |
+| Per-configuration deployment settings (packaged files, Java libraries, import from the Delphi Deployment Manager) | - | - | yes |
+| App bundles for Google Play (upload key, store readiness checks, version code) | - | - | yes |
+| Install an app bundle on a device for testing | - | - | yes |
+
 ### Form Designer
 
 | Feature | Not Registered | Free | Pro |
@@ -203,4 +216,4 @@ Debugging of Win32 and Win64 programs with the Microsoft C++ debugger requires V
 
 - **Not Registered** - Syntax and structural highlighting, project management, project search, and full build support. Sufficient to evaluate the extension on real projects.
 - **Free** - A free account adds the language server: code completion with parameter hints and `///` documentation, hover, Outline, semantic highlighting, code folding, inactive region visualization, Find Symbol, Find All References and Find All Implementations, class completion, Apply Signature and the declare refactorings, Rename Unit, semantic validation with unused-variable and signature-mismatch hints, file creation, encoding conversion, and session persistence.
-- **Pro** - A subscription adds debugging on Windows and Linux64 with Delphi-syntax expressions and the memory view, the Vallenta debugger, attach to a running process, project-wide symbol rename, unused-unit detection and quick fixes, Go to Declaration and Go to Implementation, inlay hints for parameter names and inferred types, the highlight color editor, the project options and option-set editors, custom Delphi settings, EurekaLog post-processing, group builds, and the MCP server for AI agents.
+- **Pro** - A subscription adds debugging on Windows, Linux64 and Android64 with Delphi-syntax expressions and the memory view, the Vallenta debugger, attach to a running process, project-wide symbol rename, unused-unit detection and quick fixes, Go to Declaration and Go to Implementation, inlay hints for parameter names and inferred types, the highlight color editor, the project options and option-set editors, custom Delphi settings, EurekaLog post-processing, group builds, Android app bundles for Google Play, and the MCP server for AI agents.
