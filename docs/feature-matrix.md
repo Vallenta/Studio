@@ -147,7 +147,7 @@ Debugging of Win32 and Win64 programs with the Microsoft C++ debugger requires V
 
 | Feature | Not Registered | Free | Pro |
 |---------|:--------------:|:----:|:---:|
-| Linux64 remote debugging (breakpoints, stepping, call stack, locals, Watch, memory view) | - | - | yes |
+| Linux64 remote debugging (breakpoints, stepping, call stack, locals, Watch, memory view, attach to a running program) | - | - | yes |
 | Linux Targets panel (pair a machine with VallentaAgent) | - | - | yes |
 | Linux Distributions panel (prepare a sysroot, or import one from a target) | - | - | yes |
 | Debug engine download | - | - | yes |
