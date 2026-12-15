@@ -2,6 +2,18 @@
 
 All notable changes to the **Vallenta Studio** extension will be documented in this file.
 
+## [1.2.20] 
+
+### Added
+- **Editor colors, the background of the Delphi IDE** - selecting *From the Delphi IDE* as *Color scheme* in the Code highlighting tile of the settings page sets the editor background of all files to the background of the Delphi IDE when that background and the VS Code color theme are both dark or both light, and the *Background* row of *Edit symbol colors* in that tile sets another background color (Pro).
+- **Configuration Settings, switching between host applications** - in *Configuration Settings* of the Build section, the drop-down buttons beside *Host Application* and *Run Parameters* list the values last saved in any project, and the browse buttons beside *Host Application* and *Output Directory* open a dialog for selecting the program or the folder.
+- **Project Options, switching between host applications (Pro)** - in the Debugger category, the drop-down buttons beside *Host Application*, *Run Parameters* and *Working Directory* list the values last saved in any project, and the dialog of the browse button beside *Host Application* lists the `.exe` files.
+
+### Fixed
+- **Diagnostics, nested types with the same name in two classes** - inside a class and its methods, the nested types of that class and their fields are not reported as unknown types or unknown members when another class of the same unit declares a nested type of the same name, such as a record `TItem` declared in both classes.
+- **Diagnostics, an open file outside the project** - the types declared in the file, and in the units used by it from the same folder, are not reported as unknown types, also when the file is already open at the start of VS Code.
+- **Project Options, saving in the Build section while the panel is open** - an open Project Options panel shows the values saved in *Configuration Settings* of the Build section, and a later change in the panel keeps these values and the default configuration and platform saved with the button beside the *Platform* list.
+
 ## [1.2.19] 
 
 ### Added
